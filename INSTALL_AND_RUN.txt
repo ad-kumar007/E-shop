@@ -1,0 +1,143 @@
+═══════════════════════════════════════════════════════════════════
+  E-COMMERCE CART APPLICATION - INSTALLATION & RUN COMMANDS
+═══════════════════════════════════════════════════════════════════
+
+📦 STEP 1: INSTALL BACKEND DEPENDENCIES
+───────────────────────────────────────────────────────────────────
+cd backend
+npm install
+
+Expected packages:
+  - express@^4.18.2
+  - cors@^2.8.5
+  - uuid@^9.0.0
+  - nodemon@^3.0.1 (dev)
+
+───────────────────────────────────────────────────────────────────
+
+📦 STEP 2: INSTALL FRONTEND DEPENDENCIES
+───────────────────────────────────────────────────────────────────
+cd ../frontend
+npm install
+
+Expected packages:
+  - react@^18.2.0
+  - react-dom@^18.2.0
+  - axios@^1.6.0
+  - react-icons@^4.12.0
+  - vite@^5.0.8
+  - tailwindcss@^3.3.6
+  - autoprefixer@^10.4.16
+  - postcss@^8.4.32
+
+───────────────────────────────────────────────────────────────────
+
+🚀 STEP 3: RUN THE APPLICATION
+───────────────────────────────────────────────────────────────────
+
+OPTION A: PRODUCTION MODE
+──────────────────────────
+
+Terminal 1 (Backend):
+cd backend
+npm start
+
+Terminal 2 (Frontend):
+cd frontend
+npm run dev
+
+
+OPTION B: DEVELOPMENT MODE (with auto-reload)
+──────────────────────────────────────────────
+
+Terminal 1 (Backend):
+cd backend
+npm run dev
+
+Terminal 2 (Frontend):
+cd frontend
+npm run dev
+
+───────────────────────────────────────────────────────────────────
+
+🌐 ACCESS THE APPLICATION
+───────────────────────────────────────────────────────────────────
+Frontend:  http://localhost:3000
+Backend:   http://localhost:5000
+Health:    http://localhost:5000/api/health
+
+───────────────────────────────────────────────────────────────────
+
+🧪 TEST API ENDPOINTS (Optional)
+───────────────────────────────────────────────────────────────────
+
+Get all products:
+curl http://localhost:5000/api/products
+
+Add to cart:
+curl -X POST http://localhost:5000/api/cart -H "Content-Type: application/json" -H "session-id: test" -d "{\"productId\": 1, \"qty\": 2}"
+
+Get cart:
+curl http://localhost:5000/api/cart -H "session-id: test"
+
+───────────────────────────────────────────────────────────────────
+
+⚠️ TROUBLESHOOTING
+───────────────────────────────────────────────────────────────────
+
+Port 5000 already in use (Windows):
+netstat -ano | findstr :5000
+taskkill /PID [PID_NUMBER] /F
+
+Port 3000 already in use (Windows):
+netstat -ano | findstr :3000
+taskkill /PID [PID_NUMBER] /F
+
+Clear npm cache:
+npm cache clean --force
+
+Reinstall dependencies:
+rm -rf node_modules package-lock.json
+npm install
+
+───────────────────────────────────────────────────────────────────
+
+✅ VERIFICATION CHECKLIST
+───────────────────────────────────────────────────────────────────
+□ Backend server running on port 5000
+□ Frontend server running on port 3000
+□ Can access http://localhost:3000
+□ Products are displayed
+□ Can add items to cart
+□ Cart icon shows item count
+□ Can open cart sidebar
+□ Can modify quantities
+□ Can remove items
+□ Can proceed to checkout
+□ Form validation works
+□ Can complete checkout
+□ Receipt is displayed
+
+───────────────────────────────────────────────────────────────────
+
+📚 ADDITIONAL RESOURCES
+───────────────────────────────────────────────────────────────────
+README.md          - Complete documentation
+QUICK_START.md     - Fast setup guide
+DEMO_SCRIPT.md     - Video demo script
+PROJECT_SUMMARY.md - Project overview
+
+───────────────────────────────────────────────────────────────────
+
+💡 QUICK TIPS
+───────────────────────────────────────────────────────────────────
+1. Always start backend before frontend
+2. Keep both terminals open while developing
+3. Check browser console for any errors
+4. Use browser DevTools Network tab to debug API calls
+5. Clear browser cache if you see stale data
+
+───────────────────────────────────────────────────────────────────
+
+🎉 ENJOY YOUR E-COMMERCE CART APPLICATION!
+═══════════════════════════════════════════════════════════════════
